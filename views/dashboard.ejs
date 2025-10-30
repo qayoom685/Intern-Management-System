@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Intern Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f5f6fa;
+    }
+    h1 {
+      color: #2f3640;
+    }
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      flex: 1;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      background: white;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+    }
+    th {
+      background: #40739e;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Intern Management Dashboard</h1>
+
+  <div class="stats">
+    <div class="card">Total Interns: <strong><%= totalInterns %></strong></div>
+    <div class="card">Total Tasks: <strong><%= totalTasks %></strong></div>
+    <div class="card">Completed: <strong><%= completedTasks %></strong></div>
+    <div class="card">Pending: <strong><%= pendingTasks %></strong></div>
+  </div>
+
+  <h2>Interns</h2>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Major</th>
+      <th>University</th>
+      <th>Year</th>
+    </tr>
+    <% interns.forEach(intern => { %>
+      <tr>
+        <td><%= intern.name %></td>
+        <td><%= intern.major %></td>
+        <td><%= intern.university %></td>
+        <td><%= intern.year %></td>
+      </tr>
+    <% }) %>
+  </table>
+
+  <h2>Tasks</h2>
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Status</th>
+      <th>Intern</th>
+    </tr>
+    <% tasks.forEach(task => { %>
+      <tr>
+        <td><%= task.title %></td>
+        <td><%= task.description %></td>
+        <td><%= task.status %></td>
+        <td><%= task.internId ? task.internId.name : 'Unassigned' %></td>
+      </tr>
+    <% }) %>
+  </table>
+
+</body>
+</html>
